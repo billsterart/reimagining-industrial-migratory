@@ -1,0 +1,48 @@
+name: Check West Reservoir availability
+
+on:
+  # Run on a schedule. GitHub's minimum is every 5 minutes, and free-tier cron
+  # can be delayed at busy times — fine for this use case.
+  schedule:
+    - cron: "*/10 * * * *"
+  # Lets you trigger a manual run from the Actions tab, optionally for extra days.
+  workflow_dispatch:
+    inputs:
+      extra_dates:
+        description: "Extra dates to check (comma-separated YYYY-MM-DD)"
+        required: false
+        default: ""
+
+# Don't pile up overlapping runs.
+concurrency:
+  group: availability-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # Persist the "already alerted" state between runs so we don't spam.
+      - name: Restore dedupe state
+        uses: actions/cache@v4
+        with:
+          path: .state
+          key: seen-state-${{ github.run_id }}
+          restore-keys: |
+            seen-state-
+
+      - name: Run availability check
+        env:
+          BETTER_TOKEN: ${{ secrets.BETTER_TOKEN }}
+          BETTER_EMAIL: ${{ secrets.BETTER_EMAIL }}
+          BETTER_PASSWORD: ${{ secrets.BETTER_PASSWORD }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          EXTRA_DATES: ${{ github.event.inputs.extra_dates }}
+        run: node src/check.js

@@ -1,0 +1,14 @@
+{
+  "venue": "west-reservoir-centre",
+  "activity": "open-water-swimming",
+
+  "alwaysCheck": ["today", "tomorrow"],
+  "extraDates": [],
+
+  "preferences": {
+    "earliestStart": "06:00",
+    "latestStart": "21:00"
+  },
+
+  "autoBook": false
+}

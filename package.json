@@ -1,0 +1,14 @@
+{
+  "name": "west-reservoir-availability-checker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Watches Better (GLL) for West Reservoir open-water swim availability and alerts / auto-books.",
+  "scripts": {
+    "check": "node src/check.js",
+    "dry-run": "node src/check.js --dry-run"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
