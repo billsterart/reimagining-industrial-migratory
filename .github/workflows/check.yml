@@ -28,6 +28,9 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Install dependencies
+        run: npm ci || npm install
+
       # Persist the "already alerted" state between runs so we don't spam.
       - name: Restore dedupe state
         uses: actions/cache@v4
@@ -42,7 +45,8 @@ jobs:
           BETTER_TOKEN: ${{ secrets.BETTER_TOKEN }}
           BETTER_EMAIL: ${{ secrets.BETTER_EMAIL }}
           BETTER_PASSWORD: ${{ secrets.BETTER_PASSWORD }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          EMAIL_USER: ${{ secrets.EMAIL_USER }}
+          EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
           EXTRA_DATES: ${{ github.event.inputs.extra_dates }}
         run: node src/check.js

@@ -13,14 +13,14 @@ running on your phone or laptop.
 2. It calls Better's availability API for the dates you care about
    (today, tomorrow, plus any extra days you ask for).
 3. If any session has `spaces_remaining > 0` inside your preferred time window,
-   it sends you a **Telegram push** — and, if enabled, **auto-books** it.
+   it sends you an **email** — and, if enabled, **auto-books** it.
 
 ## Status
 
 | Piece | State |
 |---|---|
 | Availability check + parsing | ✅ working |
-| Telegram notifications | ✅ working |
+| Email notifications | ✅ working |
 | Time-window preferences | ✅ working |
 | Scheduled runs (GitHub Actions) | ✅ working |
 | Auto-login (fresh token each run) | ⏳ needs the login request captured |
@@ -56,12 +56,13 @@ manually from the **Actions** tab and pass `extra_dates`.
 
 | Secret | What | Needed for |
 |---|---|---|
-| `TELEGRAM_BOT_TOKEN` | From @BotFather | notifications |
-| `TELEGRAM_CHAT_ID` | Your Telegram chat id | notifications |
+| `EMAIL_USER` | Your Gmail address | notifications |
+| `EMAIL_APP_PASSWORD` | A Gmail app password (not your real password) | notifications |
+| `EMAIL_TO` | Where to send alerts (optional; defaults to `EMAIL_USER`) | notifications |
 | `BETTER_TOKEN` | A bearer token grabbed from the site | checking (temporary) |
 | `BETTER_EMAIL` / `BETTER_PASSWORD` | Your Better login | auto-login + booking (later) |
 
-Telegram setup steps are at the top of [`src/notify.js`](./src/notify.js).
+Gmail app-password setup steps are at the top of [`src/notify.js`](./src/notify.js).
 
 ## Run locally
 

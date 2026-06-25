@@ -131,14 +131,20 @@ async function main() {
     if (config.autoBook && !dryRun) {
       try {
         await book({ token, session: s });
-        await notify(`✅ Booked West Reservoir swim\n${desc}`);
+        await notify("✅ Booked West Reservoir swim", desc);
         console.log(`  BOOKED: ${desc}`);
       } catch (err) {
-        await notify(`⚠️ Slot free but auto-book failed — book it manually!\n${desc}\n(${err.message})`);
+        await notify(
+          "⚠️ West Reservoir slot free — auto-book failed, book it manually!",
+          `${desc}\n\n(${err.message})`
+        );
         console.log(`  BOOK FAILED: ${desc} — ${err.message}`);
       }
     } else {
-      await notify(`🏊 West Reservoir slot available\n${desc}`);
+      await notify(
+        "🏊 West Reservoir slot available",
+        `${desc}\n\nBook it: https://bookings.better.org.uk/location/${config.venue}/${config.activity}`
+      );
       console.log(`  AVAILABLE: ${desc}`);
     }
   }
